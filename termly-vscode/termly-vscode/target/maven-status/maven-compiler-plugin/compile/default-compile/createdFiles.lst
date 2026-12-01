@@ -1,0 +1,17 @@
+termly\AdminServlet.class
+termly\AuthFilter.class
+termly\LoginServlet.class
+termly\PaymentServlet.class
+termly\RegistrationDao.class
+termly\Rows.class
+termly\DBUtil.class
+termly\SessionServlet.class
+termly\StatsDao.class
+termly\RegistrationServlet.class
+termly\CourseDao.class
+termly\UserDao.class
+termly\SettingsServlet.class
+termly\ComplaintServlet.class
+termly\RegisterServlet.class
+termly\CourseServlet.class
+termly\ComplaintDao.class

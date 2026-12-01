@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termly — Online Course Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f201c;--panel:#173029;--ink:#eef1e6;--dim:#a9b8ae;--line:rgba(238,241,230,.16);--hot:#ff7a59;--chalk:#f4d98a;--mint:#8fd9b6;--on:#14211d}
+html{scroll-behavior:smooth}*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque","Arial Black",sans-serif;line-height:1.05;margin:0}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 5vw;background:linear-gradient(var(--bg),transparent)}
+.brand{font:800 1.25rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end;font-size:.9rem}
+.btn{background:var(--hot);color:var(--on);border:0;border-radius:6px;padding:9px 16px;font-weight:500;cursor:pointer}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tc{display:flex;gap:8px;align-items:center}.tc select,.tc button{padding:7px 10px}
+.hero{height:280svh;position:relative}
+.pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1.25fr;gap:4vw;align-items:center;padding:72px 5vw 28px}
+.hero h1{font-size:clamp(2.6rem,7vw,6.2rem);font-weight:800;letter-spacing:-.03em}
+.hero p{max-width:34ch;color:var(--dim);font-size:1.1rem;margin:20px 0 26px}
+.tt{position:relative;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);height:min(64svh,520px);border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.tt i{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.blk{margin:4px;border-radius:6px;padding:6px 8px;font:700 .85rem "Bricolage Grotesque",sans-serif;color:var(--on);display:flex;flex-direction:column;justify-content:space-between}
+.blk small{font:400 .72rem "IBM Plex Sans",sans-serif;opacity:.8}
+.cred{position:absolute;right:12px;bottom:10px;font:800 clamp(2rem,5vw,3.6rem) "Bricolage Grotesque",sans-serif;text-shadow:0 0 14px var(--panel)}
+.cred span{font:400 .85rem "IBM Plex Sans",sans-serif;color:var(--dim);margin-left:6px}
+section.s{padding:12vh 5vw 4vh;max-width:1200px;margin:0 auto}
+section.s h2{font-size:clamp(1.9rem,4.4vw,3.4rem);letter-spacing:-.02em;max-width:20ch}
+.lead{color:var(--dim);max-width:60ch;margin:12px 0 26px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-width:0}
+textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card.on{border-color:var(--mint)}.card.hot{border-color:var(--chalk)}.card h3{font-size:1.25rem}.card .meta{color:var(--dim);font-size:.88rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;gap:8px;flex-wrap:wrap}
+.seats{font-size:.85rem;color:var(--chalk)}.full{color:var(--hot)}
+.pop{display:inline-block;background:var(--chalk);color:var(--on);border-radius:99px;padding:1px 10px;font-size:.75rem;font-weight:500;width:fit-content}
+.chip{border-radius:99px;padding:1px 10px;font-size:.78rem;font-weight:500;white-space:nowrap}.chip.paid{background:var(--mint);color:var(--on)}.chip.due{background:var(--hot);color:var(--on)}
+.link{background:none;border:0;color:var(--chalk);cursor:pointer;text-align:left;padding:0;text-decoration:underline;width:fit-content}
+.empty{color:var(--dim);border:1px dashed var(--line);border-radius:10px;padding:18px}.sec{color:var(--dim);font-size:.82rem}
+.wkbox{overflow-x:auto}.wk{display:grid;grid-template-columns:56px repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;min-width:640px;background:var(--panel)}
+.wk>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:68px;padding:4px;font-size:.78rem;min-width:0}.wk .h{min-height:0;color:var(--dim);font-weight:500}
+.wk .c{background:var(--mint);color:var(--on);border-radius:6px;padding:5px 7px;font-weight:500}.wk .c.due{background:none;border:1px dashed var(--hot);color:var(--ink)}
+.tot{margin:14px 0 0;color:var(--dim)}.tot b{color:var(--ink)}
+.ad{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:20px}.ad label,.cf label,.sf label{display:flex;flex-direction:column;font-size:.8rem;color:var(--dim);gap:3px}
+.tbl{display:flex;flex-direction:column;gap:8px}.ar{display:grid;grid-template-columns:1fr auto;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.ar small{color:var(--dim);display:block}.ar input{width:74px}.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pays{overflow-x:auto}.pt{width:100%;border-collapse:collapse;min-width:680px;font-size:.88rem}.pt th,.pt td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}.pt th{color:var(--dim);font-weight:500}
+.sum{display:flex;flex-wrap:wrap;gap:22px;margin:0 0 14px}.sum b{font:800 1.6rem "Bricolage Grotesque",sans-serif;display:block}
+.cf,.sf{display:flex;flex-direction:column;gap:12px;max-width:520px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi b{display:block;font:800 1.7rem "Bricolage Grotesque",sans-serif}.kpi span{color:var(--dim);font-size:.82rem}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--mint)}
+.pnl{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:20px}
+#side{position:fixed;left:0;top:0;bottom:0;width:230px;padding:76px 12px 16px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:10}#side[hidden]{display:none}
+.who{margin:0 0 12px;font:700 1rem "Bricolage Grotesque",sans-serif}.who small{display:block;font:400 .8rem "IBM Plex Sans",sans-serif;color:var(--dim)}
+.si{background:none;border:0;text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--dim)}.si:hover{background:var(--line);color:var(--ink)}.si.on{background:var(--hot);color:var(--on)}
+body.in main{margin-left:230px}body.in section.s{padding-top:96px;max-width:1000px}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:22px;width:min(92vw,400px)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog form,#courseBody{display:flex;flex-direction:column;gap:12px;align-items:stretch}#courseBody{align-items:flex-start}dialog h2{font-size:1.6rem}.dl{padding-left:18px;color:var(--dim)}
+.cert{border:6px double var(--hot);padding:26px 18px;text-align:center;background:var(--bg)}.cert p{margin:6px 0}.nm{font:800 1.7rem "Bricolage Grotesque",sans-serif}
+#toast{position:fixed;left:50%;bottom:18px;translate:-50% 20px;opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;max-width:90vw;z-index:40;transition:.25s;pointer-events:none}#toast.show{opacity:1;translate:-50% 0}
+footer{padding:8vh 5vw 6vh;color:var(--dim);font-size:.88rem;max-width:1200px;margin:0 auto}
+@media (max-width:860px){#side{position:static;width:auto;flex-direction:row;overflow-x:auto;padding:70px 12px 8px;border-right:0;border-bottom:1px solid var(--line)}.who{display:none}.si{white-space:nowrap}body.in main{margin-left:0}body.in section.s{padding-top:20px}}
+@media (max-width:760px){.pin{grid-template-columns:1fr;gap:18px;align-content:center}.tt{height:44svh}.tc select{max-width:92px}}
+@media print{header,main,footer,#toast,#side{display:none!important}dialog:not(#certD){display:none!important}#certD{border:0;background:#fff;color:#000;width:100%}#certD .cert{background:#fff;color:#000;border-color:#000}#certD .tc{display:none}.sec{color:#333}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style></head>
+<body>
+<header><a class="brand" href="#top">Termly</a><nav aria-label="Primary"><span class="tc"><select id="pal" aria-label="Colour theme"><option value="chalk">Chalkboard</option><option value="ocean">Ocean</option><option value="plum">Plum</option></select><button class="btn ghost" id="mode" aria-label="Switch between light and dark mode">☾</button></span><button class="btn ghost" id="acct" data-act="acct">Sign in</button></nav></header>
+<aside id="side" aria-label="Dashboard menu" hidden></aside>
+<main id="top">
+<section class="hero" id="hero"><div class="pin">
+<div><h1>Fill your week, not a form.</h1><p>Browse courses, claim a seat and watch your timetable build itself. Cancel any time before term starts.</p><a class="btn" style="text-decoration:none;display:inline-block" href="#courses">Browse courses</a></div>
+<div class="tt" id="tt" role="img" aria-label="A weekly timetable filling with courses as you scroll"><div class="cred" id="cred">0<span>credits</span></div></div>
+</div></section>
+<section class="s" id="courses"><h2>Pick from every open course.</h2><p class="lead">Seats update live. Time clashes and the 21-credit limit are checked before you register.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search by name or code" aria-label="Search courses"><select id="dept" aria-label="Department"></select><label class="sec tc"><input type="checkbox" id="popOnly"> Popular only</label></div>
+<div class="grid" id="cat"></div></section>
+<section class="s" id="view" hidden><h2 id="vt"></h2><div id="vb" style="margin-top:24px"></div></section>
+</main>
+<footer>Termly runs on Java Servlets, JDBC and MySQL. Accounts, registrations, payments and certificates are stored in the database. The card form is a demo checkout: only the last 4 digits are sent to the server.</footer>
+
+<dialog id="auth"><form id="authForm" method="dialog"><h2 id="authT">Sign in</h2>
+<input id="fn" placeholder="Full name" autocomplete="name" hidden><input id="ph" type="tel" placeholder="Phone number" autocomplete="tel" hidden>
+<input id="em" type="email" placeholder="Email" autocomplete="email" required><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password" required minlength="6">
+<button class="btn" id="authGo">Sign in</button><button type="button" class="link" id="authSw">New here? Create an account</button><button type="button" class="link" id="authX">Close</button></form></dialog>
+<dialog id="payD"><form id="payForm" method="dialog"><h2>Pay securely</h2><p id="payInfo" class="sec"></p>
+<input id="cn" placeholder="Name on card" autocomplete="cc-name" required><input id="cc" inputmode="numeric" placeholder="Card number" autocomplete="cc-number" maxlength="23" required>
+<div class="tc"><input id="ce" placeholder="MM/YY" autocomplete="cc-exp" maxlength="5" required style="width:50%"><input id="cv" type="password" inputmode="numeric" placeholder="CVV" autocomplete="cc-csc" maxlength="4" required style="width:50%"></div>
+<button class="btn" id="payGo">Pay</button><small class="sec">Demo checkout, no real charge. Try 4242 4242 4242 4242, any future date, any CVV. Only the last 4 digits are sent to the server. A live site uses a payment gateway so card details never reach your server.</small><button type="button" class="link" id="payX">Close</button></form></dialog>
+<dialog id="courseD"><div id="courseBody"></div><button type="button" class="link" data-act="closeD" style="margin-top:12px">Close</button></dialog>
+<dialog id="certD"><div id="certBody"></div><div class="tc" style="margin-top:12px"><button class="btn" data-act="print">Print or save as PDF</button><button type="button" class="link" data-act="closeD">Close</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),rg=(v,a,b)=>clamp((v-a)/(b-a));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=['Mon','Tue','Wed','Thu','Fri'],T=['9:00','11:00','14:00','16:00'],MAX=21,FEE=1500,inr=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const S={user:null,courses:[],regs:[],cmp:[],ad:null,route:null,pf:'All',payIds:[]};
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('show'),4200)};
+
+/* ---------- server calls: every request goes to the Java servlets ---------- */
+async function api(path,body){
+ const o={credentials:'same-origin'};if(body){o.method='POST';o.body=new URLSearchParams(body)}
+ let r;try{r=await fetch(path,o)}catch(e){return{ok:false,status:0,data:{message:'Can’t reach the server. Check that Tomcat is running.'}}}
+ let data=null;try{data=await r.json()}catch(e){}
+ if(r.status===401&&S.user&&path!=='session'){S.user=null;S.route=null;await load();toast('Your session ended. Please sign in again.')}
+ return{ok:r.ok,status:r.status,data}}
+const msg=r=>(r.data&&r.data.message)||(r.ok?'Done.':'Something went wrong. Please try again.');
+const arr=r=>r.ok&&Array.isArray(r.data)?r.data:[];
+async function load(){
+ S.courses=arr(await api('courses'));S.regs=[];S.cmp=[];S.ad=null;
+ if(S.user&&S.user.role==='STUDENT'){const a=await Promise.all([api('registrations'),api('complaints')]);S.regs=arr(a[0]);S.cmp=arr(a[1])}
+ if(S.user&&S.user.role==='ADMIN'){const k=['overview','students','progress','payments','complaints'],rs=await Promise.all(k.map(x=>api('admin/'+x)));S.ad={};k.forEach((x,i)=>S.ad[x]=x==='overview'?(rs[i].data||{}):arr(rs[i]))}
+ render()}
+
+const myReg=id=>S.regs.find(r=>r.courseId===id),paid=r=>!!r&&r.status!=='PENDING_PAYMENT',done=r=>!!r&&r.status==='COMPLETED',pct=r=>Math.round(Number(r.percent)||0);
+const bar=p=>`<div class="bar"><i style="width:${p}%"></i></div>`,k=(n,l)=>`<div class="kpi"><b>${n}</b><span>${l}</span></div>`;
+const H3=(t,m='0 0 10px')=>`<h3 style="margin:${m}">${t}</h3>`;
+
+/* ---------- public catalog ---------- */
+function catalog(){
+ const ds=$('#dept'),cur=ds.value||'All',depts=['All',...new Set(S.courses.map(c=>c.dept))];
+ ds.innerHTML=depts.map(d=>`<option ${d===cur?'selected':''}>${esc(d)}</option>`).join('');
+ const q=$('#q').value.trim().toLowerCase(),po=$('#popOnly').checked;
+ const l=S.courses.filter(c=>(cur==='All'||c.dept===cur)&&(c.id+c.name).toLowerCase().includes(q)&&(!po||c.popular)).sort((a,b)=>a.id.localeCompare(b.id));
+ $('#cat').innerHTML=l.map(c=>{const r=myReg(c.id),left=c.seats-c.taken,id=esc(c.id);
+  const b=r?(r.status==='PENDING_PAYMENT'?`<button class="btn" data-act="pay" data-id="${id}">Pay ${inr(c.credits*FEE)}</button>`:`<span class="chip paid">${done(r)?'Completed':'Registered'}</span>`)+(done(r)?'':`<button class="btn ghost" data-act="cancel" data-id="${id}">Cancel</button>`):`<button class="btn" data-act="reg" data-id="${id}" ${left<=0?'disabled':''}>Register</button>`;
+  return `<article class="card ${r?'on':''} ${c.popular?'hot':''}">${c.popular?`<span class="pop">Popular · ${c.taken} registered</span>`:''}<h3>${esc(c.name)}</h3><button class="link" data-act="detail" data-id="${id}">View details</button><div class="meta">${id} · ${esc(c.dept)} · ${c.credits} credits<br>${D[c.day_of_week]} at ${T[c.slot]}</div><div class="row"><span class="seats ${left<=0?'full':''}">${left<=0?'Full':left+' seats left'}</span>${b}</div></article>`}).join('')||'<p class="empty">No courses match. Clear the search or choose All departments, or check that the server is running.</p>'}
+
+/* ---------- student views ---------- */
+const learnRow=r=>{const id=esc(r.courseId);return `<div class="ar"><div><b>${id} · ${esc(r.name)}</b><small>${D[r.day]} ${T[r.slot]} · ${r.credits} credits · ${esc(r.dept)}</small>${bar(pct(r))}<small>${r.lessonsDone} of ${r.lessons} lessons · ${pct(r)}% learned</small></div><div class="acts">${r.status==='PENDING_PAYMENT'?`<span class="chip due">Payment pending</span><button class="btn" data-act="pay" data-id="${id}">Pay ${inr(r.credits*FEE)}</button>`:`<span class="chip paid">In progress</span><button class="btn" data-act="lesson" data-id="${id}">Complete next lesson</button>`}<button class="btn ghost" data-act="detail" data-id="${id}">Details</button><button class="btn ghost" data-act="cancel" data-id="${id}">Cancel</button></div></div>`};
+function vDash(){const u=S.user,on=S.regs.filter(r=>!done(r)),dn=S.regs.filter(done),avg=S.regs.length?Math.round(S.regs.reduce((a,r)=>a+pct(r),0)/S.regs.length):0,due=S.regs.filter(r=>!paid(r)).reduce((a,r)=>a+r.credits*FEE,0);
+ return `<div class="kpis">${k(on.length,'Ongoing courses')}${k(avg+'%','Average progress')}${k(dn.length,'Certificates earned')}${k(inr(due),'Fees due')}</div><p class="lead">${esc(u.name)} · ${esc(u.email)} · ${esc(u.phone||'no phone on file')} · member since ${esc(u.joined||'')}</p>${due?`<button class="btn" data-act="payall" style="margin-bottom:20px">Pay ${inr(due)} now</button>`:''}${H3('Continue learning')}<div class="tbl">${on.map(learnRow).join('')||'<p class="empty">No ongoing courses. Open Browse and register to start.</p>'}</div>`}
+function vLearn(){const on=S.regs.filter(r=>!done(r));return `<div class="tbl">${on.map(learnRow).join('')||'<p class="empty">No ongoing courses. Open Browse and register to start.</p>'}</div>`}
+function vWeek(){let w='<div class="h"></div>'+D.map(d=>`<div class="h">${d}</div>`).join('');
+ T.forEach((t,s)=>{w+=`<div class="h">${t}</div>`;D.forEach((_,d)=>{const r=S.regs.find(x=>x.day===d&&x.slot===s);w+=`<div>${r?`<div class="c ${paid(r)?'':'due'}">${esc(r.courseId)}<br>${esc(r.name)}${paid(r)?'':'<br>Unpaid'}</div>`:''}</div>`})});
+ return `<div class="wkbox"><div class="wk">${w}</div></div><p class="tot"><b>${S.regs.reduce((a,r)=>a+r.credits,0)}</b> of ${MAX} credits · <b>${S.regs.length}</b> courses</p>`}
+function vCerts(){const l=S.regs.filter(done),dl=l.filter(r=>r.downloads>0),rd=l.filter(r=>!(r.downloads>0));
+ const row=r=>`<div class="ar"><div><b>${esc(r.courseId)} · ${esc(r.name)}</b><small>${esc(r.certificateId)} · completed ${esc(r.completedAt)}${r.downloads>0?` · downloaded ${r.downloads}× (last ${esc(r.lastDownload)})`:''}</small></div><div class="acts"><button class="btn ${r.downloads>0?'ghost':''}" data-act="cert" data-id="${esc(r.courseId)}">${r.downloads>0?'Download again':'View and download'}</button></div></div>`;
+ return `${H3('Downloaded certificates')}<div class="tbl">${dl.map(row).join('')||'<p class="empty">You haven’t downloaded a certificate yet.</p>'}</div>${H3('Ready to download','24px 0 10px')}<div class="tbl">${rd.map(row).join('')||'<p class="empty">No new certificates. Finish all the lessons of a course to earn one.</p>'}</div>`}
+function vComplaint(){return `${H3('Raise a complaint')}<form class="cf" id="cmpF"><label>Topic<select name="topic">${['Payment','Course content','Registration','Certificate','Technical problem','Other'].map(o=>`<option>${o}</option>`).join('')}</select></label><label>Related course (optional)<select name="courseId"><option value="">None</option>${S.regs.map(r=>`<option value="${esc(r.courseId)}">${esc(r.courseId)} · ${esc(r.name)}</option>`).join('')}</select></label><label>What went wrong?<textarea name="message" rows="4" minlength="10" maxlength="600" required></textarea></label><button class="btn">Submit complaint</button></form>${H3('Your complaints','28px 0 10px')}<div class="tbl">${S.cmp.map(x=>`<div class="ar"><div><b>${esc(x.topic)}${x.courseId?' · '+esc(x.courseId):''}</b><small>${esc(x.createdAt)} · ${esc(x.message)}</small>${x.reply?`<small>Registrar reply: ${esc(x.reply)}</small>`:''}</div><div class="acts"><span class="chip ${x.status==='RESOLVED'?'paid':'due'}">${x.status==='RESOLVED'?'Resolved':'Open'}</span></div></div>`).join('')||'<p class="empty">No complaints raised.</p>'}</div>`}
+function vSettings(){const u=S.user;return `${H3('Profile details')}<form class="sf" id="setF"><label>Full name<input name="name" value="${esc(u.name)}" required></label><label>Email (can’t be changed)<input value="${esc(u.email)}" disabled></label><label>Phone<input name="phone" type="tel" value="${esc(u.phone||'')}" required></label><button class="btn">Save changes</button></form>${H3('Change password','28px 0 10px')}<form class="sf" id="pwF"><label>Current password<input name="current" type="password" autocomplete="current-password" required></label><label>New password<input name="next" type="password" autocomplete="new-password" minlength="6" required></label><button class="btn">Update password</button></form>${H3('Delete account','28px 0 10px')}<p class="lead" style="margin:0 0 10px">Removes your details, registrations, certificates and complaints.</p><button class="btn ghost" data-act="delacct">Delete my account</button>`}
+
+/* ---------- registrar views ---------- */
+function aOver(){const o=S.ad.overview||{},p=S.ad.payments.filter(x=>x.status!=='PENDING_PAYMENT').sort((a,b)=>String(b.paidAt).localeCompare(String(a.paidAt))).slice(0,5),pop=[...S.courses].sort((a,b)=>b.taken-a.taken).slice(0,5);
+ return `<div class="kpis">${k(o.students??0,'Students')}${k(o.courses??0,'Courses')}${k(o.registrations??0,'Registrations')}${k(inr(o.feesCollected),'Fees collected')}${k(inr(o.feesOutstanding),'Fees outstanding')}${k(o.completed??0,'Courses completed')}${k(o.openComplaints??0,'Open complaints')}</div><div class="pnl">${H3('Most popular courses')}${pop.map(c=>`<div><b>${esc(c.id)} · ${esc(c.name)}</b> <span class="sec">${c.taken} of ${c.seats} seats</span>${bar(Math.min(100,Math.round(100*c.taken/c.seats)))}</div>`).join('')||'<p class="empty">No courses yet.</p>'}</div><div class="pnl">${H3('Recent payments')}${p.map(x=>`<div class="ar" style="margin-bottom:6px"><div><b>${esc(x.student)}</b><small>${esc(x.courseId)} · ${esc(x.paidAt)}</small></div><div class="acts"><b>${inr(x.amount)}</b></div></div>`).join('')||'<p class="empty">No payments yet.</p>'}</div>`}
+function aCourses(){const op=a=>a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');
+ return `<form class="ad" id="addF"><label>Code<input name="id" required maxlength="8"></label><label>Name<input name="name" required></label><label>Department<input name="dept" required></label><label>Credits<input name="credits" type="number" min="1" max="6" value="3" required></label><label>Seats<input name="seats" type="number" min="1" max="500" value="30" required></label><label>Day<select name="day">${op(D)}</select></label><label>Time<select name="slot">${op(T)}</select></label><label>Lessons<input name="lessons" type="number" min="1" max="60" value="8" required></label><label>Description<input name="desc" maxlength="300"></label><label>&nbsp;<button class="btn">Add course</button></label></form><div class="tbl">${[...S.courses].sort((a,b)=>a.id.localeCompare(b.id)).map(c=>`<div class="ar"><div><b>${esc(c.id)} · ${esc(c.name)}</b><small>${esc(c.dept)} · ${D[c.day_of_week]} ${T[c.slot]} · ${c.credits} credits · ${c.lessons} lessons · ${c.taken} registered</small></div><div class="acts"><input type="number" min="1" value="${c.seats}" data-act="seats" data-id="${esc(c.id)}" aria-label="Seats for ${esc(c.id)}"><button class="btn ghost" data-act="delc" data-id="${esc(c.id)}">Delete</button></div></div>`).join('')||'<p class="empty">No courses yet. Add the first one above.</p>'}</div>`}
+function aStudents(){return `<div class="pays"><table class="pt"><thead><tr><th>Student</th><th>Email</th><th>Phone</th><th>Joined</th><th>Courses</th><th>Avg progress</th><th></th></tr></thead><tbody>${S.ad.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td><td>${esc(s.phone||'—')}</td><td>${esc(s.joined)}</td><td>${s.courses}</td><td>${s.courses>0?s.avgProgress+'%':'—'}</td><td><button class="btn ghost" data-act="delstu" data-u="${s.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="7">No students yet.</td></tr>'}</tbody></table></div>`}
+function aPay(){const all=S.ad.payments,pd=all.filter(x=>x.status!=='PENDING_PAYMENT'),du=all.filter(x=>x.status==='PENDING_PAYMENT'),f=S.pf,sh=all.filter(x=>f==='All'||(f==='Paid')===(x.status!=='PENDING_PAYMENT'));
+ return `<div class="sum"><div><b>${inr(pd.reduce((a,x)=>a+Number(x.amount||0),0))}</b>collected (${pd.length})</div><div><b>${inr(du.reduce((a,x)=>a+x.credits*FEE,0))}</b>outstanding (${du.length})</div></div><label class="sec">Show <select id="payFilter">${['All','Paid','Pending'].map(o=>`<option ${o===f?'selected':''}>${o}</option>`).join('')}</select></label><div class="pays"><table class="pt"><thead><tr><th>Student</th><th>Course</th><th>Amount</th><th>Status</th><th>Reference</th><th>Date</th></tr></thead><tbody>${sh.map(x=>{const p=x.status!=='PENDING_PAYMENT';return `<tr><td>${esc(x.student)}</td><td>${esc(x.courseId)}</td><td>${inr(p?x.amount:x.credits*FEE)}</td><td><span class="chip ${p?'paid':'due'}">${p?'Paid':'Pending'}</span></td><td>${p?esc(x.ref)+' · card •••• '+esc(x.last4):'—'}</td><td>${p?esc(x.paidAt):'—'}</td></tr>`}).join('')||'<tr><td colspan="6">No payments match this filter.</td></tr>'}</tbody></table></div>`}
+function aProg(){return `<div class="pays"><table class="pt"><thead><tr><th>Student</th><th>Course</th><th>Progress</th><th>Status</th><th></th></tr></thead><tbody>${S.ad.progress.map(x=>{const p=Math.round(Number(x.percent)||0),id=esc(x.courseId);return `<tr><td>${esc(x.student)}</td><td>${id}</td><td style="min-width:150px">${p}%${bar(p)}</td><td><span class="chip ${x.status==='PENDING_PAYMENT'?'due':'paid'}">${x.status==='COMPLETED'?'Completed':x.status==='REGISTERED'?'Learning':'Unpaid'}</span></td><td>${x.status==='COMPLETED'?`<button class="btn ghost" data-act="cert" data-u="${x.userId}" data-id="${id}">Certificate</button>`:x.status==='REGISTERED'?`<button class="btn ghost" data-act="complete" data-u="${x.userId}" data-id="${id}">Mark completed</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="5">No registrations yet.</td></tr>'}</tbody></table></div>`}
+function aComp(){const l=S.ad.complaints;return `<div class="tbl">${l.map(x=>{const r=x.status==='RESOLVED';return `<div class="ar"><div><b>${esc(x.student)} · ${esc(x.topic)}${x.courseId?' · '+esc(x.courseId):''}</b><small>${esc(x.createdAt)} · ${esc(x.message)}</small>${r?`<small>Reply: ${esc(x.reply)}</small>`:`<input id="rep-${x.id}" placeholder="Reply to the student" style="margin-top:6px;width:100%">`}</div><div class="acts"><span class="chip ${r?'paid':'due'}">${r?'Resolved':'Open'}</span>${r?'':`<button class="btn ghost" data-act="resolve" data-id="${x.id}">Resolve</button>`}</div></div>`}).join('')||'<p class="empty">No complaints yet.</p>'}</div>`}
+
+/* ---------- navigation ---------- */
+const MENU={STUDENT:[['dash','Dashboard'],['courses','Browse and register'],['learn','My learning'],['week','Timetable'],['certs','Certificates'],['complaint','Complaints'],['settings','Settings']],ADMIN:[['over','Overview'],['acourses','Courses'],['students','Students'],['pay','Payments'],['prog','Progress and certificates'],['comp','Complaints']]};
+const VIEWS={dash:vDash,learn:vLearn,week:vWeek,certs:vCerts,complaint:vComplaint,settings:vSettings,over:aOver,acourses:aCourses,students:aStudents,pay:aPay,prog:aProg,comp:aComp};
+function render(){
+ const u=S.user;document.body.classList.toggle('in',!!u);$('#side').hidden=!u;
+ $('#acct').textContent=u?`Sign out (${u.name.split(' ')[0]})`:'Sign in';
+ const show=ids=>['#hero','#courses','#view'].forEach(s=>$(s).hidden=!ids.includes(s));
+ if(!u){show(['#hero','#courses']);catalog();return}
+ const m=MENU[u.role]||MENU.STUDENT;if(!m.some(x=>x[0]===S.route))S.route=m[0][0];
+ $('#side').innerHTML=`<p class="who">${esc(u.name)}<small>${u.role==='ADMIN'?'Registrar':'Student'}</small></p>`+m.map(([r,l])=>`<button class="si ${r===S.route?'on':''}" aria-current="${r===S.route?'page':'false'}" data-act="go" data-r="${r}">${l}</button>`).join('');
+ if(S.route==='courses'){show(['#courses']);catalog()}
+ else{show(['#view']);$('#vt').textContent=m.find(x=>x[0]===S.route)[1];$('#vb').innerHTML=VIEWS[S.route]()}}
+
+/* ---------- details, certificate, payment dialogs ---------- */
+async function showCourse(id){
+ const r=await api('courses?id='+encodeURIComponent(id));
+ if(r.status===401){openAuth();toast('Sign in to view course details.');return}
+ if(!r.ok||!r.data)return toast('Course not found.');
+ const c=r.data,left=c.seats-c.taken,m=myReg(id),i=esc(id);
+ const act=!S.user||S.user.role==='ADMIN'?'':m?(done(m)?'<span class="chip paid">Completed</span>':paid(m)?'<span class="chip paid">You’re registered</span>':`<button class="btn" data-act="pay" data-id="${i}">Pay ${inr(c.credits*FEE)} to confirm</button>`):`<button class="btn" data-act="reg" data-id="${i}" ${left<=0?'disabled':''}>Register for this course</button>`;
+ $('#courseBody').innerHTML=`<h2>${esc(c.name)}</h2><p class="sec">${i} · ${esc(c.dept)} · ${c.credits} credits</p><p>${esc(c.description||'Details will be announced by the department.')}</p><ul class="dl"><li>Schedule: ${D[c.day_of_week]} at ${T[c.slot]}</li><li>Lessons: ${c.lessons}</li><li>Fee: ${inr(c.credits*FEE)}</li><li>Seats: ${left>0?left+' of '+c.seats+' left':'Full'}</li></ul>${act}`;
+ $('#courseD').showModal()}
+let curCert=null;
+function openCert(d){let x;curCert=null;
+ if(d.u){const r=S.ad.progress.find(p=>String(p.userId)===d.u&&p.courseId===d.id);if(!r)return;x={student:r.student,course:r.courseName,code:r.courseId,credits:r.credits,date:r.completedAt,cert:r.certificateId}}
+ else{const r=myReg(d.id);if(!done(r))return;x={student:S.user.name,course:r.name,code:r.courseId,credits:r.credits,date:r.completedAt,cert:r.certificateId};curCert=d.id}
+ $('#certBody').innerHTML=`<div class="cert"><p class="sec">Termly online course registration</p><h2>Certificate of completion</h2><p>This certifies that</p><p class="nm">${esc(x.student)}</p><p>has successfully completed</p><p class="nm">${esc(x.course)}</p><p class="sec">${esc(x.code)} · ${x.credits} credits · completed ${esc(x.date)}</p><p class="sec">Certificate ID ${esc(x.cert)}</p></div>`;$('#certD').showModal()}
+async function countDl(){if(!curCert)return;await api('registrations',{action:'download',courseId:curCert});await load()}
+const P=$('#payD');
+function startPay(ids){const l=S.regs.filter(r=>ids.includes(r.courseId)&&r.status==='PENDING_PAYMENT');if(!l.length)return;S.payIds=l.map(r=>r.courseId);const t=l.reduce((a,r)=>a+r.credits*FEE,0);
+ $('#payInfo').textContent=`${S.payIds.join(', ')} · total ${inr(t)}`;$('#payGo').textContent=`Pay ${inr(t)}`;P.showModal()}
+const luhn=n=>{let s=0,d=false;for(let i=n.length-1;i>=0;i--){let x=+n[i];if(d){x*=2;if(x>9)x-=9}s+=x;d=!d}return s%10===0};
+$('#cc').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,19).replace(/(.{4})/g,'$1 ').trim()});
+$('#ce').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v});
+$('#payX').onclick=()=>P.close();
+
+/* ---------- sign in / sign up ---------- */
+let signup=false;const A=$('#auth');
+function mode(s){signup=s;$('#fn').hidden=!s;$('#fn').required=s;$('#ph').hidden=!s;$('#ph').required=s;$('#authT').textContent=s?'Create account':'Sign in';$('#authGo').textContent=s?'Create account':'Sign in';$('#authSw').textContent=s?'Have an account? Sign in':'New here? Create an account'}
+function openAuth(){mode(false);A.showModal()}
+$('#authSw').onclick=()=>mode(!signup);$('#authX').onclick=()=>A.close();
+
+/* ---------- clicks ---------- */
+const OK={reg:'Registered. Pay the fee to confirm your seat.',cancel:'Registration cancelled.',delstu:'Student removed.',complete:'Marked completed.',resolve:'Complaint resolved.',delc:'Course deleted.',delacct:'Your account has been deleted.'};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,dg=b.closest('dialog');
+ if(dg&&['reg','pay','payall','cancel'].includes(a))dg.close();
+ if(a==='acct'){if(S.user){await api('session',{action:'logout'});S.user=null;S.route=null;await load();toast('Signed out.')}else openAuth();return}
+ if(a==='go'){S.route=b.dataset.r;render();$('#top').scrollIntoView();return}
+ if(a==='closeD'){dg.close();return}
+ if(a==='print'){window.print();countDl();return}
+ if(a==='detail')return showCourse(id);
+ if(a==='cert')return openCert(b.dataset);
+ if(a==='pay'){if(!S.user)return openAuth();return startPay([id])}
+ if(a==='payall')return startPay(S.regs.filter(r=>r.status==='PENDING_PAYMENT').map(r=>r.courseId));
+ const call={reg:['registrations',{action:'register',courseId:id}],cancel:['registrations',{action:'cancel',courseId:id}],lesson:['registrations',{action:'lesson',courseId:id}],
+  delstu:['admin/removeStudent',{userId:b.dataset.u}],complete:['admin/complete',{userId:b.dataset.u,courseId:id}],delc:['admin/deleteCourse',{courseId:id}],delacct:['settings',{action:'delete'}],
+  resolve:['admin/resolveComplaint',{complaintId:id,reply:($('#rep-'+id)||{value:''}).value}]}[a];
+ if(!call)return;
+ if(!S.user)return openAuth();
+ if(a==='delstu'&&!confirm('Remove this student and all their registrations?'))return;
+ if(a==='delc'&&!confirm(`Delete ${id} and all its registrations?`))return;
+ if(a==='delacct'&&!confirm('Delete your account and all your registrations? This can’t be undone.'))return;
+ const r=await api(...call);
+ if(a==='delacct'&&r.ok){S.user=null;S.route=null}
+ await load();
+ if(a==='lesson'&&r.ok){const m=myReg(id);toast(done(m)?`You finished ${id}. Your certificate is ready to download.`:`Lesson ${m.lessonsDone} of ${m.lessons} complete.`);return}
+ toast(r.ok?(OK[a]||'Done.'):msg(r))});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.id==='payFilter'){S.pf=t.value;render();return}
+ if(t.dataset.act==='seats'){const r=await api('admin/updateSeats',{courseId:t.dataset.id,seats:t.value});toast(r.ok?'Seats updated.':'Seats can’t drop below the number of students registered.');await load()}});
+['#q','#dept','#popOnly'].forEach(s=>$(s).addEventListener('input',catalog));
+
+/* ---------- forms ---------- */
+document.addEventListener('submit',async e=>{const f=e.target;
+ if(f.id==='authForm'){e.preventDefault();const em=$('#em').value.trim(),pw=$('#pw').value;
+  if(signup){const r=await api('register',{name:$('#fn').value.trim(),email:em,phone:$('#ph').value.trim(),password:pw});if(!r.ok)return toast(msg(r))}
+  const r=await api('login',{email:em,password:pw});if(!r.ok||!r.data||!r.data.user)return toast(msg(r));
+  S.user=r.data.user;S.route=null;A.close();f.reset();await load();toast(`Welcome, ${S.user.name.split(' ')[0]}.`)}
+ if(f.id==='payForm'){e.preventDefault();
+  const n=$('#cc').value.replace(/\s/g,''),ex=$('#ce').value.match(/^(\d\d)\/(\d\d)$/),cv=$('#cv').value;
+  if(n.length<13||!luhn(n))return toast('That card number isn’t valid. Check the digits and try again.');
+  if(!ex||+ex[1]<1||+ex[1]>12||new Date(2000+ +ex[2],+ex[1],1)<=new Date())return toast('Card expiry is invalid or in the past. Use MM/YY.');
+  if(!/^\d{3,4}$/.test(cv))return toast('CVV must be 3 or 4 digits.');
+  const b=$('#payGo');b.disabled=true;b.textContent='Processing…';let bad=null;
+  for(const id of S.payIds){const r=await api('pay',{courseId:id,gatewayPaymentId:'DEMO-'+Math.random().toString(36).slice(2,10).toUpperCase(),last4:n.slice(-4)});if(!r.ok){bad=msg(r);break}}
+  f.reset();b.disabled=false;P.close();await load();toast(bad||'Payment received. Your seats are confirmed.')}
+ if(f.id==='addF'){e.preventDefault();const r=await api('admin/addCourse',Object.fromEntries(new FormData(f)));if(r.ok)f.reset();await load();toast(r.ok?'Course added.':'That course code already exists, or a field is invalid.')}
+ if(f.id==='cmpF'){e.preventDefault();const r=await api('complaints',Object.fromEntries(new FormData(f)));await load();toast(msg(r))}
+ if(f.id==='setF'){e.preventDefault();const d=Object.fromEntries(new FormData(f)),r=await api('settings',{action:'profile',name:d.name,phone:d.phone});if(r.ok){const s=await api('session');S.user=s.data&&s.data.user||S.user}await load();toast(msg(r))}
+ if(f.id==='pwF'){e.preventDefault();const d=Object.fromEntries(new FormData(f)),r=await api('settings',{action:'password',current:d.current,next:d.next});if(r.ok)f.reset();toast(msg(r))}});
+
+/* ---------- themes: three palettes, each with dark and light ---------- */
+const TH={chalk:{dark:['#0f201c','#173029','#eef1e6','#a9b8ae','rgba(238,241,230,.16)','#ff7a59','#f4d98a','#8fd9b6','#14211d'],light:['#f1efe6','#e2dfd0','#14211d','#4d5d55','rgba(20,33,29,.18)','#c93d1d','#8a6a00','#1c7a55','#f1efe6']},
+ocean:{dark:['#0a1a2c','#112a44','#e6f1fb','#9db6cc','rgba(230,241,251,.16)','#ff9f43','#7fd1ff','#6ee7c8','#0a1a2c'],light:['#eef5fb','#dbe8f4','#0b2036','#48637c','rgba(11,32,54,.18)','#b9400a','#0b6a9a','#12755b','#eef5fb']},
+plum:{dark:['#1d1226','#2a1b38','#f3e9fa','#b9a6c9','rgba(243,233,250,.16)','#ff6fa5','#ffd166','#7ee0b5','#1d1226'],light:['#f8f0fb','#ecdff3','#2a1735','#6b5479','rgba(42,23,53,.18)','#b8205e','#7a5000','#1b7a52','#f8f0fb']}};
+const VN=['--bg','--panel','--ink','--dim','--line','--hot','--chalk','--mint','--on'];
+let pal='chalk',md=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';
+try{const t=JSON.parse(localStorage.getItem('termly-theme'));if(t&&TH[t.pal]){pal=t.pal;md=t.md==='light'?'light':'dark'}}catch(e){}
+function theme(){const s=document.documentElement.style;TH[pal][md].forEach((v,i)=>s.setProperty(VN[i],v));s.colorScheme=md;$('#pal').value=pal;$('#mode').textContent=md==='dark'?'☾':'☀';try{localStorage.setItem('termly-theme',JSON.stringify({pal,md}))}catch(e){}}
+$('#mode').onclick=()=>{md=md==='dark'?'light':'dark';theme()};$('#pal').onchange=e=>{pal=e.target.value;theme()};
+
+/* ---------- hero: the timetable fills as you scroll ---------- */
+const demo=[[0,0,'CS101','Programming',4,'var(--chalk)'],[1,1,'CS240','Databases',3,'var(--mint)'],[0,1,'MA120','Calculus',4,'var(--hot)'],[2,0,'CS310','Web tech',3,'var(--mint)'],[3,2,'MA210','Algebra',3,'var(--chalk)'],[1,2,'PH110','Mechanics',3,'var(--hot)'],[4,0,'EN105','Writing',2,'var(--chalk)'],[2,3,'EC201','Economics',3,'var(--mint)']];
+const tt=$('#tt');for(let i=0;i<20;i++)tt.insertBefore(document.createElement('i'),$('#cred'));
+const bl=demo.map(([d,s,id,n,cr,col])=>{const el=document.createElement('div');el.className='blk';el.style.cssText=`grid-column:${d+1};grid-row:${s+1};background:${col}`;el.innerHTML=`${id}<small>${n} · ${cr} cr</small>`;tt.insertBefore(el,$('#cred'));return el});
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=$('#hero');
+function tick(){if(!hero.hidden){const r=hero.getBoundingClientRect(),p=reduce?1:clamp(-r.top/Math.max(1,r.height-innerHeight));
+ bl.forEach((el,i)=>{const u=rg(p,.04+i*.09,.2+i*.09);el.style.opacity=u;el.style.transform=`translate3d(0,${(1-u)*-36}px,0) scale(${.92+.08*u})`});
+ $('#cred').firstChild.nodeValue=Math.round(25*rg(p,.04,.9))}requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* ---------- start ---------- */
+(async()=>{theme();const r=await api('session');S.user=(r.data&&r.data.user)||null;await load()})();
+</script></body></html>
